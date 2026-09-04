@@ -1,0 +1,266 @@
+---
+/**
+ * Home page hero (Requirement 7.1). Renders the page `<h1>`, the primary Contact CTA, and
+ * a secondary route into the funding process.
+ *
+ * Visual design: a deep navy field with an animated technical grid drawn in CSS gradients.
+ * There is no background photograph and no image request — the grid, the sheen, and the
+ * float are all CSS, so the section ships no client JavaScript (Requirement 9.6) and every
+ * moving part stops under `prefers-reduced-motion`.
+ *
+ * Colour: blue field, amber highlight and call to action. The pink and violet from the logo
+ * are deliberately not used here — they stay inside the mark itself.
+ */
+export interface HeroProduct {
+  /** Product name, e.g. 'AIF funding'. */
+  name: string;
+  /** Very short qualifier. */
+  note?: string;
+  /** Grouping label shown as a chip: 'Debt', 'Equity', 'Capital markets'. */
+  kind?: string;
+}
+
+interface Props {
+  title: string;
+  lead: string;
+  eyebrow?: string;
+  /** Phrase inside `title` rendered in amber. */
+  highlight?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  /** Short trust points, rendered under the actions. */
+  points?: readonly string[];
+  /** Products shown in the floating panel. */
+  products?: readonly HeroProduct[];
+}
+
+const {
+  title,
+  lead,
+  eyebrow = 'Trusted funding partner since 2010',
+  highlight,
+  ctaHref = '/contact/',
+  ctaLabel = 'Request a consultation',
+  secondaryHref = '/services/',
+  secondaryLabel = 'Explore our services',
+  points = [],
+  products = [],
+} = Astro.props;
+
+/**
+ * Split the title around `highlight` so the phrase can be coloured without changing the
+ * semantic text. The single `<h1>` invariant holds either way.
+ */
+const highlightIndex = highlight ? title.indexOf(highlight) : -1;
+const titleBefore = highlightIndex >= 0 ? title.slice(0, highlightIndex) : title;
+const titleHighlight = highlightIndex >= 0 ? highlight : '';
+const titleAfter =
+  highlightIndex >= 0 ? title.slice(highlightIndex + (highlight?.length ?? 0)) : '';
+
+/** Chip colours per group, kept legible against the translucent panel. */
+const KIND_STYLES: Record<string, string> = {
+  Debt: 'bg-brand-500/20 text-brand-200',
+  Equity: 'bg-accent-400/20 text-accent-200',
+  'Capital markets': 'bg-white/15 text-white',
+  Advisory: 'bg-brand-300/20 text-brand-100',
+};
+
+/** The first three products get their own highlighted tiles; the rest list below. */
+const featured = products.slice(0, 3);
+const remaining = products.slice(3);
+---
+
+<section class="bg-navy-field relative isolate overflow-hidden">
+  {/* Animated grid + travelling sheen. Decorative, never announced. */}
+  <div class="bg-grid-anim absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="bg-grid-sheen absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div
+    class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-24"
+  >
+    {/* ---------------- Copy column ---------------- */}
+    <div>
+      <p
+        class="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-brand-200 ring-1 ring-white/15"
+      >
+        <span aria-hidden="true" class="hero-pulse inline-block h-2 w-2 rounded-full bg-accent-400"
+        ></span>
+        {eyebrow}
+      </p>
+
+      <h1
+        class="mt-6 font-display text-4xl leading-[1.1] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]"
+      >
+        {titleBefore}
+        {titleHighlight && <span class="text-accent-400">{titleHighlight}</span>}
+        {titleAfter}
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">{lead}</p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a
+          href={ctaHref}
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-7 py-3.5 font-semibold text-ink shadow-lg transition-colors hover:bg-accent-400"
+        >
+          {ctaLabel}
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          href={secondaryHref}
+          class="inline-flex items-center justify-center rounded-lg px-7 py-3.5 font-semibold text-white ring-1 ring-white/35 transition-colors hover:bg-white/10"
+        >
+          {secondaryLabel}
+        </a>
+      </div>
+
+      {
+        points.length > 0 && (
+          <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-brand-100">
+            {points.map((point) => (
+              <li class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-accent-400">
+                  &#10003;
+                </span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    {/* ---------------- Floating product panel ---------------- */}
+    {
+      products.length > 0 && (
+        <div class="hero-panel relative lg:justify-self-end">
+          <div class="rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/15 backdrop-blur-md sm:p-6">
+            <p class="text-xs font-semibold tracking-[0.18em] text-brand-200 uppercase">
+              Funding we arrange
+            </p>
+
+            <ul class="mt-5 space-y-3">
+              {featured.map((product) => (
+                <li class="rounded-xl bg-white/10 p-4 ring-1 ring-white/10">
+                  <div class="flex items-start justify-between gap-3">
+                    <span class="font-display text-base font-bold text-white sm:text-lg">
+                      {product.name}
+                    </span>
+                    {product.kind && (
+                      <span
+                        class={`shrink-0 rounded-full px-2.5 py-0.5 text-[0.65rem] font-bold tracking-wide uppercase ${KIND_STYLES[product.kind] ?? 'bg-white/15 text-white'}`}
+                      >
+                        {product.kind}
+                      </span>
+                    )}
+                  </div>
+                  {product.note && (
+                    <p class="mt-1 text-sm text-brand-100/85">{product.note}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            {remaining.length > 0 && (
+              <ul class="mt-4 flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                {remaining.map((product) => (
+                  <li class="rounded-full bg-white/10 px-3 py-1.5 text-sm font-medium text-brand-100">
+                    {product.name}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {/* Two small cards breaking the panel edge, as in the reference layout. */}
+          <div
+            class="hero-badge hero-badge-top absolute -top-4 -left-3 rounded-xl bg-white p-3 shadow-xl sm:-left-6"
+          >
+            <p class="text-[0.65rem] font-bold tracking-wide text-ink-subtle uppercase">
+              Experience
+            </p>
+            <p class="mt-0.5 font-display text-xl font-extrabold text-ink">15+ years</p>
+          </div>
+
+          <div
+            class="hero-badge hero-badge-bottom absolute -right-3 -bottom-5 rounded-xl bg-white p-3 shadow-xl sm:-right-6"
+          >
+            <p class="text-[0.65rem] font-bold tracking-wide text-ink-subtle uppercase">
+              Products
+            </p>
+            <p class="mt-0.5 font-display text-xl font-extrabold text-brand-700">11 routes</p>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .hero-panel {
+    animation: hero-float 8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hero-badge {
+    will-change: transform;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+
+  .hero-badge-top {
+    animation-name: hero-float-badge;
+  }
+
+  .hero-badge-bottom {
+    animation-name: hero-float-badge;
+    animation-delay: 1.6s;
+  }
+
+  @keyframes hero-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes hero-float-badge {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  .hero-pulse {
+    animation: hero-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes hero-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(1.35);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-panel,
+    .hero-badge,
+    .hero-pulse {
+      animation: none !important;
+    }
+  }
+</style>

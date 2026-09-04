@@ -1,0 +1,113 @@
+---
+/**
+ * Site footer: business name, a `mailto:` email link, a `tel:` phone link, the office
+ * address, and a link to the Contact page, all read from Site_Config (Requirement 1.4).
+ */
+import { PRIMARY_NAV } from '../data/navigation';
+import { SITE, formattedAddress, type SiteConfig } from '../config/site';
+
+interface Props {
+  /**
+   * Injectable Site_Config, defaulting to the shipped constant. BaseLayout renders this
+   * component with no props; the injection point exists so Property 16 can quantify over
+   * configuration values instead of asserting against the one constant.
+   */
+  config?: SiteConfig;
+}
+
+const { config = SITE } = Astro.props;
+
+// `tel:` needs a dial string, while the visible text keeps the formatted number.
+const telHref = `tel:${config.phone.replace(/[^+\d]/g, '')}`;
+const address = formattedAddress(config);
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto bg-surface-deep text-ink-invert">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-2">
+        <p class="flex items-baseline gap-2">
+          <span class="font-display text-2xl font-extrabold text-white">{config.name}</span>
+        </p>
+        <span aria-hidden="true" class="bg-brand-600 mt-3 block h-1 w-16 rounded-full"></span>
+        <p class="mt-4 max-w-sm text-white/75">
+          A funding broker arranging home loans, business and working capital facilities, angel,
+          investor, AIF and FDI funding, IPO support, and project finance.
+        </p>
+        {
+          address !== '' && (
+            <address class="mt-5 max-w-xs text-sm text-white/70 not-italic">{address}</address>
+          )
+        }
+
+        {/*
+          Directors named on every page, and the brand variants stated in real copy rather
+          than only in metadata. Both are entity signals: a name that appears in readable
+          text carries weight, one that lives only in a meta tag does not.
+        */}
+        <p class="mt-5 max-w-sm text-sm text-white/70">
+          Directors: <strong class="font-semibold text-white/85">Neetu Singh</strong> and
+          <strong class="font-semibold text-white/85">Deepanshu Sharma</strong>.
+        </p>
+        <p class="mt-2 max-w-sm text-sm text-white/55">
+          Also known as Kayra Finance, Kayra Finance Services, Kayra Investment, Kayra Capital,
+          and KBF.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-bold tracking-[0.15em] text-accent-400 uppercase">Get in touch</h2>
+        <ul class="mt-4 space-y-2.5">
+          <li>
+            <a
+              class="font-semibold text-white underline decoration-accent-400 decoration-2 underline-offset-4 hover:text-accent-300"
+              href={telHref}>{config.phone}</a
+            >
+          </li>
+          <li>
+            <a
+              class="break-all text-white/80 underline decoration-brand-300/60 underline-offset-4 hover:text-accent-300"
+              href={`mailto:${config.email}`}
+            >
+              {config.email}
+            </a>
+          </li>
+          <li class="text-white/70">{config.businessHours}</li>
+          <li>
+            <a
+              class="font-medium text-accent-300 underline underline-offset-4 hover:text-white"
+              href="/contact/"
+            >
+              Contact the {config.name} team
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-bold tracking-[0.15em] text-accent-400 uppercase">Site</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-2.5">
+          {
+            PRIMARY_NAV.map((item) => (
+              <li>
+                <a
+                  class="text-white/75 underline-offset-4 hover:text-accent-300 hover:underline"
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-12 border-t border-white/15 pt-6 text-sm text-white/60">
+      &copy; {year} {config.legalName}. {config.name} is a funding broker and does not provide
+      legal, tax, or investment advice. We arrange access to funding and cannot approve or
+      guarantee any facility.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,86 @@
+---
+/**
+ * Layout_Component. Fixes the document shape for every page: `<html lang="en">`, the SEO
+ * head, the `FinancialService` Structured_Data_Block plus any page-supplied schemas, the
+ * skip link as the first element in `<body>`, and the header / nav / main / footer
+ * landmarks (Requirements 1.3, 1.6, 2.7, 3.1, 10.1, 10.3, 10.5).
+ *
+ * Pages own the single `<h1>`; this layout never renders one.
+ */
+import '../styles/global.css';
+
+import CtaBanner from '../components/CtaBanner.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Seo from '../components/Seo.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SkipLink from '../components/SkipLink.astro';
+import { financialServiceSchema } from '../lib/schema';
+import type { SeoProps } from '../lib/seo';
+
+export interface BaseLayoutProps {
+  /** 60 characters or fewer, or the build fails (Requirement 2.8). */
+  title: string;
+  /** 120-160 characters; omitted falls back to `SITE.defaultDescription`. */
+  description?: string;
+  /** Canonical path, e.g. `/services/`. */
+  path: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  article?: SeoProps['article'];
+  /** Page-specific search terms; omitted falls back to `DEFAULT_KEYWORDS`. */
+  keywords?: readonly string[];
+  /** Page-specific JSON-LD, emitted after the FinancialService block. */
+  schemas?: Record<string, unknown>[];
+  /** Closing CTA banner; false on `/contact/` and `/thank-you/`, which are the destination. */
+  showCta?: boolean;
+}
+
+type Props = BaseLayoutProps;
+
+const {
+  title,
+  description,
+  path,
+  image,
+  type,
+  noindex,
+  article,
+  keywords,
+  schemas = [],
+  showCta = true,
+} = Astro.props;
+
+// FinancialService on every page (Requirement 3.1); page blocks follow it.
+const structuredData = [financialServiceSchema(), ...schemas];
+---
+
+<html lang="en">
+  <head>
+    <Seo
+      title={title}
+      description={description}
+      path={path}
+      image={image}
+      type={type}
+      noindex={noindex}
+      article={article}
+      keywords={keywords}
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {structuredData.map((schema) => <JsonLd schema={schema} />)}
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-surface-muted text-ink">
+    <SkipLink />
+    <SiteHeader />
+
+    <main id="main" class="flex-1">
+      <slot />
+      {showCta && <CtaBanner />}
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>

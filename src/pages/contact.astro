@@ -1,0 +1,49 @@
+---
+import ContactDetails from '../components/ContactDetails.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../config/site';
+import { LOCATION_KEYWORDS, SERVICE_KEYWORDS, pageKeywords } from '../data/keywords';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Contact Kayra Bridge Fund | Ghaziabad Funding Broker';
+const description =
+  'Contact Kayra Bridge Fund in Ghaziabad on +91 99902 22201. Send a funding inquiry and we reply with the funding routes worth pursuing for your business.';
+
+const keywords = pageKeywords(LOCATION_KEYWORDS, SERVICE_KEYWORDS, [
+  'contact Kayra Bridge Fund',
+  'Kayra Finance contact number',
+  'loan consultant near me',
+  'funding broker Ghaziabad contact',
+  'Kayra Bridge Fund address',
+  'Kayra Bridge Fund phone number',
+]);
+---
+
+{/* showCta={false}: this page is the destination the call to action points at. */}
+<BaseLayout
+  title={title}
+  description={description}
+  path="/contact/"
+  keywords={keywords}
+  showCta={false}
+>
+  <PageHeader
+    eyebrow="Get in touch"
+    title={`Contact ${SITE.name}`}
+    highlight={SITE.name}
+    lead="Tell us what you need to fund and where the business stands today. We will read it, work out which funders the requirement actually fits, and come back to you with the routes worth discussing. No obligation, and no application filed anywhere on your behalf until you agree to it."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-5">
+      <div class="lg:col-span-3">
+        <InquiryForm />
+      </div>
+
+      <div class="lg:col-span-2">
+        <ContactDetails />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

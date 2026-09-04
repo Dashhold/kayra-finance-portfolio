@@ -1,0 +1,96 @@
+---
+/**
+ * Team members, rendered from `src/data/team.ts` (Requirements 7.4, 7.5).
+ *
+ * A member with an `image` is rendered through `astro:assets`, which emits `width`,
+ * `height`, and `loading` (Requirements 9.4, 9.5) with a descriptive `alt` (10.4). Members
+ * without a photo get an inline initials monogram marked `aria-hidden`, so no placeholder
+ * `<img>` ever reaches the build output.
+ */
+import { Image } from 'astro:assets';
+
+import { TEAM, type TeamMember } from '../data/team';
+
+interface Props {
+  items?: readonly TeamMember[];
+  headingLevel?: 2 | 3;
+  title?: string;
+  lead?: string;
+}
+
+const {
+  items = TEAM,
+  headingLevel = 2,
+  title = 'Who you deal with',
+  lead = 'One named adviser owns your file from the first call through to drawdown.',
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const ItemHeading = `h${headingLevel + 1}` as 'h3' | 'h4';
+
+/** First letters of the first two words, ignoring bracket and punctuation characters. */
+function initials(name: string): string {
+  return (
+    name
+      .replace(/[^\p{L}\p{N}\s]/gu, '')
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => word.charAt(0).toUpperCase())
+      .join('') || '—'
+  );
+}
+---
+
+<section>
+  <p class="text-xs font-semibold tracking-[0.2em] text-brand-600 uppercase">Our team</p>
+  <Heading class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">{title}</Heading>
+  <p class="mt-4 max-w-2xl text-lg text-ink-muted">{lead}</p>
+
+  <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      items.map((member) => (
+        <li class="relative overflow-hidden rounded-3xl bg-surface p-7 shadow-[0_1px_3px_rgba(11,27,59,0.07)]">
+          <span aria-hidden="true" class="bg-brand-600 absolute inset-x-0 top-0 h-1.5" />
+
+          {member.image ? (
+            <Image
+              src={member.image}
+              alt={`${member.name}, ${member.role}`}
+              width={320}
+              height={320}
+              loading="lazy"
+              class="h-24 w-24 rounded-2xl object-cover"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              class="bg-brand-600 flex h-24 w-24 items-center justify-center rounded-2xl font-display text-2xl font-extrabold text-white"
+            >
+              {initials(member.name)}
+            </span>
+          )}
+
+          <ItemHeading class="mt-5 font-display text-xl font-bold text-ink">
+            {member.name}
+          </ItemHeading>
+          <p class="mt-1 font-semibold text-brand-600">{member.role}</p>
+          {member.bio && <p class="mt-3 text-ink-muted">{member.bio}</p>}
+
+          {member.highlights && member.highlights.length > 0 && (
+            <ul class="mt-4 space-y-2 border-t border-line pt-4 text-sm text-ink-muted">
+              {member.highlights.map((highlight) => (
+                <li class="flex gap-2">
+                  <span aria-hidden="true" class="font-bold text-brand-600">
+                    &#10003;
+                  </span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>

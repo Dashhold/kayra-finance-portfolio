@@ -1,0 +1,91 @@
+{
+  "pbtResults": {
+    "2.2 Write property test for path normalization": {
+      "status": "passed",
+      "lastRunTimestamp": 1788267633883
+    },
+    "2.4 Write property test for metadata defaults": {
+      "status": "passed",
+      "lastRunTimestamp": 1788267748549
+    },
+    "2.5 Write property test for metadata length validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1788267752948
+    },
+    "3.2 Write property test for business structured data": {
+      "status": "passed",
+      "lastRunTimestamp": 1788267985327
+    },
+    "3.3 Write property test for BlogPosting structured data": {
+      "status": "passed",
+      "lastRunTimestamp": 1788267989834
+    },
+    "3.4 Write property test for blog breadcrumbs": {
+      "status": "passed",
+      "lastRunTimestamp": 1788267994264
+    },
+    "4.2 Write property test for published post selection": {
+      "status": "passed",
+      "lastRunTimestamp": 1788268102479
+    },
+    "4.3 Write property test for generated blog routes": {
+      "status": "passed",
+      "lastRunTimestamp": 1788268107570
+    },
+    "4.6 Write property test for theme contrast": {
+      "status": "passed",
+      "lastRunTimestamp": 1788268201858
+    },
+    "4.7 Write property test for absolute URL derivation across producers": {
+      "status": "passed",
+      "lastRunTimestamp": 1788268272750
+    },
+    "6.2 Write property test for the SEO head": {
+      "status": "passed",
+      "lastRunTimestamp": 1788269631010
+    },
+    "6.4 Write property test for navigation current state": {
+      "status": "passed",
+      "lastRunTimestamp": 1788268821814
+    },
+    "7.3 Write property test for data-driven sections": {
+      "status": "passed",
+      "lastRunTimestamp": 1788269196585
+    },
+    "7.5 Write property test for process stage ordering": {
+      "status": "passed",
+      "lastRunTimestamp": 1788269271212
+    },
+    "10.2 Write property test for the form field contract": {
+      "status": "passed",
+      "lastRunTimestamp": 1788270544890
+    },
+    "10.4 Write property test for Site_Config surfacing": {
+      "status": "passed",
+      "lastRunTimestamp": 1788270551956
+    }
+  },
+  "executionHistory": {
+    "9. Checkpoint - pages render and build": [
+      {
+        "executionId": "3571ab1c-1f1d-4b75-8aa0-2eb43b16354b",
+        "chatSessionId": "sess_e19cb80f-85a9-44a7-aca4-2a03eb2141e2",
+        "timestamp": 1788269877180
+      }
+    ],
+    "10.1 Create the form field table and the Inquiry_Form component": [
+      {
+        "executionId": "3571ab1c-1f1d-4b75-8aa0-2eb43b16354b",
+        "chatSessionId": "sess_e19cb80f-85a9-44a7-aca4-2a03eb2141e2",
+        "timestamp": 1788269878112
+      }
+    ],
+    "11.1 Define the Blog_Collection schema": [
+      {
+        "executionId": "3571ab1c-1f1d-4b75-8aa0-2eb43b16354b",
+        "chatSessionId": "sess_e19cb80f-85a9-44a7-aca4-2a03eb2141e2",
+        "timestamp": 1788269879163
+      }
+    ]
+  }
+}

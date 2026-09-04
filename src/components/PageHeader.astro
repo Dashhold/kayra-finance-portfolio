@@ -1,0 +1,48 @@
+---
+/**
+ * Interior-page header band. Carries the page `<h1>` on the navy grid field, so every page
+ * below the Home page opens with the same treatment as the hero without repeating the
+ * markup on each page.
+ *
+ * The page passes its own heading text; this component never invents one, so the single
+ * `<h1>` invariant (Requirement 10.1) stays a property of the page.
+ */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** Phrase inside `title` rendered in amber. */
+  highlight?: string;
+  lead?: string;
+}
+
+const { eyebrow, title, highlight, lead } = Astro.props;
+
+const highlightIndex = highlight ? title.indexOf(highlight) : -1;
+const titleBefore = highlightIndex >= 0 ? title.slice(0, highlightIndex) : title;
+const titleHighlight = highlightIndex >= 0 ? highlight : '';
+const titleAfter =
+  highlightIndex >= 0 ? title.slice(highlightIndex + (highlight?.length ?? 0)) : '';
+---
+
+<section class="bg-navy-field relative isolate overflow-hidden text-ink-invert">
+  <div class="bg-grid-anim absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+    {
+      eyebrow && (
+        <p class="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-brand-200 ring-1 ring-white/15">
+          <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-accent-400" />
+          {eyebrow}
+        </p>
+      )
+    }
+
+    <h1 class="mt-5 max-w-4xl font-display text-4xl font-extrabold text-white sm:text-5xl">
+      {titleBefore}
+      {titleHighlight && <span class="text-accent-400">{titleHighlight}</span>}
+      {titleAfter}
+    </h1>
+
+    {lead && <p class="mt-5 max-w-3xl text-lg text-brand-100">{lead}</p>}
+  </div>
+</section>

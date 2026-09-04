@@ -1,0 +1,37 @@
+---
+/**
+ * Blog_Post route (Requirements 1.2, 5.4, 5.6). `getStaticPaths` is derived from
+ * `blogRoutes`, so drafts have no route and therefore stay out of the sitemap
+ * (Requirement 4.4). The rendered Markdown body is passed to `BlogPostLayout` as its
+ * default slot; the layout owns the `<h1>`, the dates, and the structured data.
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import { blogRoutes, toBlogPostView } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('blog');
+  const routes = blogRoutes(entries.map(toBlogPostView));
+
+  // Zip the route slugs back to their originating entry so `render()` can be called on it.
+  const entryBySlug = new Map(entries.map((entry) => [entry.id, entry]));
+
+  return routes.map(({ slug }) => ({
+    params: { slug },
+    props: { entry: entryBySlug.get(slug) as CollectionEntry<'blog'> },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'blog'>;
+}
+
+const { entry } = Astro.props;
+const post = toBlogPostView(entry);
+const { Content } = await render(entry);
+---
+
+<BlogPostLayout post={post}>
+  <Content />
+</BlogPostLayout>

@@ -1,0 +1,65 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page Not Found | Kayra Bridge Fund';
+const description =
+  'The page you asked for is not on this site. Head back to the Kayra Bridge Fund home page or get in touch about your funding requirement.';
+
+const LINKS = [
+  { href: '/', label: 'Return to the Kayra Bridge Fund home page' },
+  { href: '/services/', label: 'Browse the funding services we arrange' },
+  { href: '/process/', label: 'See how the funding process works' },
+  { href: '/contact/', label: 'Send us your funding requirement' },
+];
+---
+
+{/* noindex: an error page has no business in a search index, and it is not in the sitemap. */}
+<BaseLayout title={title} description={description} path="/404/" noindex={true}>
+  <section class="bg-navy-field relative isolate overflow-hidden text-ink-invert">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-72 w-72 rounded-full bg-accent-400/30 blur-3xl"
+    >
+    </div>
+
+    <div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-200 uppercase">Error 404</p>
+      <h1 class="mt-4 font-display text-4xl font-extrabold sm:text-5xl">
+        We could not find that page
+      </h1>
+      <p class="mt-5 text-lg text-white/85">
+        The address may have changed, or the link that brought you here may be out of date.
+        Everything on the site is reachable from the navigation above.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <ul class="space-y-3">
+      {
+        LINKS.map((link) => (
+          <li>
+            <a
+              class="group inline-flex items-center gap-2 font-semibold text-brand-700 underline decoration-2 underline-offset-4 hover:text-brand-600"
+              href={link.href}
+            >
+              {link.label}
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">
+                &rarr;
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-10 text-ink-muted">
+      Or call us on
+      <a
+        class="font-semibold text-brand-700 underline decoration-2 underline-offset-4"
+        href={`tel:${SITE.phone.replace(/[^+\d]/g, '')}`}>{SITE.phone}</a
+      >.
+    </p>
+  </div>
+</BaseLayout>

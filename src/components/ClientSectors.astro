@@ -1,0 +1,76 @@
+---
+/**
+ * Client sectors, rendered from `src/data/clients.ts` (Requirements 7.1, 7.5). The array is
+ * a prop with the module export as its default, matching every other data-driven section.
+ *
+ * A sector with an `image` renders it through `astro:assets`, which emits `width`, `height`,
+ * and `loading` (Requirements 9.4, 9.5) with the alt text from the data module (10.4). A
+ * sector without one renders as a text tile on a tinted field, so no placeholder `<img>`
+ * ever reaches the build output.
+ */
+import { Image } from 'astro:assets';
+
+import { CLIENT_SECTORS, type ClientSector } from '../data/clients';
+
+interface Props {
+  items?: readonly ClientSector[];
+  headingLevel?: 2 | 3;
+  title?: string;
+  lead?: string;
+}
+
+const {
+  items = CLIENT_SECTORS,
+  headingLevel = 2,
+  title = 'Who we work with',
+  lead = 'Any business, any size. These are the sectors we see most often, and what funding usually looks like for each.',
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const ItemHeading = `h${headingLevel + 1}` as 'h3' | 'h4';
+---
+
+<section class="bg-surface">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <p class="text-xs font-semibold tracking-[0.2em] text-brand-600 uppercase">Our clients</p>
+    <Heading class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">{title}</Heading>
+    <p class="mt-4 max-w-2xl text-lg text-ink-muted">{lead}</p>
+
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        items.map((sector) => (
+          <li class="group overflow-hidden rounded-2xl bg-surface ring-1 ring-line transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(11,27,59,0.35)]">
+            {sector.image ? (
+              <div class="relative aspect-[16/10] overflow-hidden">
+                <Image
+                  src={sector.image}
+                  alt={sector.imageAlt ?? sector.name}
+                  width={640}
+                  height={400}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                {/* Navy wash so the label below reads as part of the card, not a caption. */}
+                <span
+                  aria-hidden="true"
+                  class="absolute inset-0 bg-gradient-to-t from-navy-900/70 via-navy-900/10 to-transparent"
+                />
+                <ItemHeading class="absolute inset-x-0 bottom-0 p-4 font-display text-lg font-bold text-white">
+                  {sector.name}
+                </ItemHeading>
+              </div>
+            ) : (
+              <div class="flex aspect-[16/10] items-end bg-surface-accent p-4">
+                <ItemHeading class="font-display text-lg font-bold text-brand-800">
+                  {sector.name}
+                </ItemHeading>
+              </div>
+            )}
+
+            <p class="p-5 text-ink-muted">{sector.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

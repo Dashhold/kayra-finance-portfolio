@@ -1,0 +1,223 @@
+---
+/**
+ * Mobile navigation: an off-canvas sidebar that slides in from the right, shown below `lg`.
+ *
+ * Built on `<details>` / `<summary>` rather than a scripted drawer for three reasons: it is
+ * keyboard operable out of the box, assistive technology announces the collapsed and
+ * expanded state without any `aria-expanded` bookkeeping, and it opens and closes with
+ * JavaScript disabled (Requirement 9.2). The small inline script only adds Escape-to-close
+ * and backdrop-click-to-close, which are conveniences — with scripting off the summary
+ * toggle still opens and closes the panel.
+ *
+ * The same `PRIMARY_NAV` array drives this and the desktop bar, so the two link sets cannot
+ * drift, and `isCurrentPath` marks the current route here as well (Requirement 1.5).
+ */
+import { PRIMARY_NAV } from '../data/navigation';
+import { isCurrentPath } from '../lib/urls';
+
+const currentPath = Astro.url.pathname;
+---
+
+<details class="mobile-nav lg:hidden">
+  <summary
+    class="mobile-nav__trigger inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink ring-1 ring-line-strong transition-colors hover:bg-surface-subtle"
+    aria-label="Open navigation menu"
+  >
+    {/* Hamburger, swapped for a cross when the panel is open. Both decorative. */}
+    <svg
+      class="mobile-nav__icon-open h-5 w-5"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M3 5h14M3 10h14M3 15h14"></path>
+    </svg>
+    <svg
+      class="mobile-nav__icon-close h-5 w-5"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M5 5l10 10M15 5L5 15"></path>
+    </svg>
+  </summary>
+
+  {/* Backdrop. Decorative; the script below makes it close the panel when scripting runs. */}
+  <div class="mobile-nav__backdrop" data-mobile-nav-close aria-hidden="true"></div>
+
+  <div class="mobile-nav__panel" role="group" aria-label="Site navigation">
+    {/* pr-14 keeps the label clear of the trigger, which floats above this panel. */}
+    <p class="h-11 pr-14 text-xs font-bold tracking-[0.18em] text-ink-subtle uppercase">Menu</p>
+
+    <nav aria-label="Primary, mobile" class="mt-2">
+      <ul class="space-y-1">
+        {
+          PRIMARY_NAV.map((item) => {
+            const current = isCurrentPath(item.href, currentPath);
+
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={current ? 'page' : undefined}
+                  class:list={[
+                    'flex items-center justify-between rounded-lg px-4 py-3 text-lg font-medium transition-colors',
+                    current
+                      ? 'bg-brand-50 font-semibold text-brand-800'
+                      : 'text-ink hover:bg-surface-subtle',
+                  ]}
+                >
+                  {item.label}
+                  <span aria-hidden="true" class="text-ink-subtle">
+                    &rarr;
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <a
+      href="/contact/"
+      class="mt-6 flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3.5 font-semibold text-ink transition-colors hover:bg-accent-400"
+    >
+      Get funding
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</details>
+
+<style>
+  /* Body scroll lock while the drawer is open, with no JavaScript involved. */
+  :global(body:has(details.mobile-nav[open])) {
+    overflow: hidden;
+  }
+
+  /* Remove the native disclosure triangle across engines. */
+  .mobile-nav__trigger {
+    cursor: pointer;
+    list-style: none;
+  }
+  .mobile-nav__trigger::-webkit-details-marker,
+  .mobile-nav__trigger::marker {
+    display: none;
+    content: '';
+  }
+
+  .mobile-nav__icon-close {
+    display: none;
+  }
+  .mobile-nav[open] .mobile-nav__icon-open {
+    display: none;
+  }
+  .mobile-nav[open] .mobile-nav__icon-close {
+    display: block;
+  }
+
+  /**
+   * Both of these are `position: fixed` against the viewport. That only holds while no
+   * ancestor establishes a containing block for fixed descendants — so the header must not
+   * carry `transform`, `filter`, `backdrop-filter`, `perspective`, `contain`, or
+   * `will-change` on those properties. See the note in `SiteHeader.astro`.
+   */
+  .mobile-nav__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(11, 27, 59, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .mobile-nav[open] .mobile-nav__backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-nav__panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 45;
+    width: min(20rem, 85vw);
+    /* `dvh` tracks the collapsing mobile browser chrome; `vh` is the fallback. */
+    height: 100vh;
+    height: 100dvh;
+    /* Clears the trigger, which floats above the panel at the top right. */
+    padding: 1.25rem 1.25rem 2rem;
+    overflow-y: auto;
+    /* Stops a flick at the end of the menu from scrolling the page underneath. */
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    background: var(--color-surface);
+    border-left: 1px solid var(--color-line);
+    box-shadow: -18px 0 40px -20px rgba(11, 27, 59, 0.45);
+    transform: translateX(100%);
+    transition: transform 0.28s ease;
+  }
+
+  .mobile-nav[open] .mobile-nav__panel {
+    transform: translateX(0);
+  }
+
+  /* Leave room for the trigger itself, which stays above the panel and backdrop. */
+  .mobile-nav__trigger {
+    position: relative;
+    z-index: 50;
+  }
+
+  /* Never leave the panel mid-slide on a resize into the desktop layout. */
+  @media (min-width: 1024px) {
+    .mobile-nav__backdrop,
+    .mobile-nav__panel {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav__backdrop,
+    .mobile-nav__panel {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Progressive enhancement only: Escape and backdrop click close the sidebar, and the
+   * panel closes on resize into the desktop breakpoint. With scripting disabled the
+   * `<summary>` toggle still opens and closes the panel, so no navigation is lost.
+   */
+  const drawer = document.querySelector<HTMLDetailsElement>('details.mobile-nav');
+
+  if (drawer) {
+    const close = () => {
+      drawer.open = false;
+    };
+
+    drawer.querySelector('[data-mobile-nav-close]')?.addEventListener('click', close);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && drawer.open) {
+        close();
+        drawer.querySelector<HTMLElement>('summary')?.focus();
+      }
+    });
+
+    // A link tap navigates, but on same-page anchors it would otherwise leave the panel open.
+    drawer.querySelectorAll('a[href]').forEach((link) => link.addEventListener('click', close));
+
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) close();
+    });
+  }
+</script>

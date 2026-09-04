@@ -1,0 +1,30 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import { SERVICE_KEYWORDS, pageKeywords } from '../data/keywords';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Our Funding Process | Kayra Bridge Fund';
+const description =
+  'How a Kayra Bridge Fund engagement runs, from the first call and funding review through preparing your case, approaching funders, and completion.';
+
+const keywords = pageKeywords(SERVICE_KEYWORDS, [
+  'funding process',
+  'how to apply for a business loan',
+  'loan application process',
+  'funding consultation',
+]);
+---
+
+<BaseLayout title={title} description={description} path="/process/" keywords={keywords}>
+  <PageHeader
+    eyebrow="How we work"
+    title="Six stages, and you decide at each one"
+    highlight="you decide at each one"
+    lead="No stage starts before you agree to it, and nothing is filed with a lender or investor on your behalf until you have seen it."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <ProcessTimeline />
+  </div>
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+/**
+ * Funding products, rendered from `src/data/funding-types.ts` (Requirements 7.1, 7.5).
+ * The array is a prop with the module export as its default, which is what lets the
+ * data-driven rendering property quantify over generated arrays.
+ */
+import { FUNDING_TYPE_SUMMARIES, type FundingType } from '../data/funding-types';
+
+interface Props {
+  items?: readonly FundingType[];
+  headingLevel?: 2 | 3;
+  title?: string;
+  lead?: string;
+}
+
+const {
+  items = FUNDING_TYPE_SUMMARIES,
+  headingLevel = 2,
+  title = 'Every funding route, under one roof',
+  lead = 'Different requirements call for different capital. We start from what you need to fund, not from a product we happen to sell.',
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const ItemHeading = `h${headingLevel + 1}` as 'h3' | 'h4';
+
+/** Group label → chip colours, so debt, equity, and capital markets read apart at a glance. */
+const GROUP_STYLES: Record<string, string> = {
+  Debt: 'bg-brand-50 text-brand-800',
+  Equity: 'bg-accent-50 text-accent-800',
+  'Capital markets': 'bg-surface-deep text-white',
+  Advisory: 'bg-surface-subtle text-ink',
+};
+---
+
+<section class="relative isolate overflow-hidden bg-surface-muted">
+  {/* Decorative corner blooms. */}
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-24 -left-24 -z-10 h-72 w-72 rounded-full bg-brand-200/45 blur-3xl"
+  >
+  </div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-24 -bottom-24 -z-10 h-72 w-72 rounded-full bg-accent-200/45 blur-3xl"
+  >
+  </div>
+
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <p class="text-xs font-semibold tracking-[0.2em] text-brand-600 uppercase">Our products</p>
+    <Heading class="mt-3 max-w-2xl font-display text-3xl font-bold text-ink sm:text-4xl">
+      {title}
+    </Heading>
+    <p class="mt-4 max-w-2xl text-lg text-ink-muted">{lead}</p>
+
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        items.map((item) => (
+          <li class="group relative overflow-hidden rounded-2xl bg-surface p-6 shadow-[0_1px_3px_rgba(11,27,59,0.07)] transition-shadow hover:shadow-[0_18px_40px_-18px_rgba(11,27,59,0.3)]">
+            {/* Gradient rule that grows on hover. Decorative. */}
+            <span
+              aria-hidden="true"
+              class="bg-brand-600 absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+            />
+
+            {item.group && (
+              <span
+                class={`inline-block rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide uppercase ${GROUP_STYLES[item.group] ?? 'bg-surface-subtle text-ink'}`}
+              >
+                {item.group}
+              </span>
+            )}
+
+            <ItemHeading class="mt-4 font-display text-xl font-bold text-ink">
+              {item.name}
+            </ItemHeading>
+            <p class="mt-2 text-ink-muted">{item.summary}</p>
+            {item.range && (
+              <p class="mt-3 text-sm font-semibold text-brand-600">Typical range: {item.range}</p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

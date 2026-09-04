@@ -1,0 +1,76 @@
+---
+/**
+ * Site header.
+ *
+ * The brand mark is rendered through `astro:assets` `<Image>`, which emits `width`,
+ * `height`, and `loading` (Requirements 9.4, 9.5) with a descriptive `alt` (10.4) — so
+ * `astro:assets` remains the only producer of `<img>` in the build output and Property 22
+ * can still quantify over every image with no exemption list.
+ *
+ * The source file is imported from `src/assets/` for optimization, while the same PNG also
+ * lives in `public/` because `SITE.logoPath` has to resolve to a stable, fetchable absolute
+ * URL for the Organization JSON-LD.
+ *
+ * Navigation is responsive without client JavaScript: `SiteNav` renders the horizontal bar
+ * from `lg` up, and `MobileNav` renders the same link set as a `<details>`-driven off-canvas
+ * sidebar below it. `<details>` is used rather than a scripted drawer because it is keyboard
+ * operable and announces its expanded state natively, and it still opens with JavaScript
+ * disabled (Requirement 9.2).
+ */
+import { Image } from 'astro:assets';
+
+import logoMark from '../assets/kayra-logo-1.png';
+import { SITE } from '../config/site';
+import MobileNav from './MobileNav.astro';
+import SiteNav from './SiteNav.astro';
+---
+
+{/*
+  The background is opaque and carries NO `backdrop-filter`. That is load-bearing, not a
+  style preference: an element with a backdrop-filter becomes the containing block for its
+  `position: fixed` descendants, which would clip the mobile drawer panel and its backdrop
+  to the height of this header instead of the viewport. If a blur is ever wanted here, the
+  drawer markup has to move out of the header first.
+*/}
+<header class="sticky top-0 z-50 border-b border-line bg-surface">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="inline-flex w-fit items-center gap-3 rounded-lg">
+      {/*
+        Only `width` is passed. Astro reads the intrinsic size of the local file and emits a
+        matching `height`, so the rendered box always tracks the source aspect ratio — a
+        hardcoded pair silently distorts the mark the next time the file is replaced.
+      */}
+      <Image
+        src={logoMark}
+        alt={`${SITE.name} logo`}
+        width={240}
+        loading="eager"
+        class="h-9 w-auto shrink-0 sm:h-10"
+      />
+      <span class="flex flex-col leading-none">
+        {/* Wordmark in ink, not a brand gradient — the colour stays in the mark itself. */}
+        <span class="font-display text-xl font-extrabold tracking-tight text-ink">Kayra</span>
+        <span
+          class="mt-0.5 text-[0.7rem] font-semibold tracking-[0.18em] text-ink-subtle uppercase"
+        >
+          Bridge Fund
+        </span>
+      </span>
+    </a>
+
+    {/* Desktop navigation. */}
+    <div class="hidden lg:flex lg:items-center lg:gap-6">
+      <SiteNav />
+      <a
+        href="/contact/"
+        class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 font-semibold text-ink-invert transition-colors hover:bg-brand-800"
+      >
+        Get funding
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    {/* Mobile / tablet sidebar trigger and panel. */}
+    <MobileNav />
+  </div>
+</header>

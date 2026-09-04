@@ -1,0 +1,17 @@
+---
+/**
+ * Structured_Data_Block. Serialization (including the `<`/`>` escaping that keeps a
+ * `</script>` sequence in content from breaking out of the element) lives in
+ * `src/lib/schema.ts`, so it is covered by the same property that checks the builders
+ * (Requirement 3.5).
+ */
+import { serializeSchema } from '../lib/schema';
+
+interface Props {
+  schema: Record<string, unknown>;
+}
+
+const { schema } = Astro.props;
+---
+
+<script type="application/ld+json" is:inline set:html={serializeSchema(schema)} />

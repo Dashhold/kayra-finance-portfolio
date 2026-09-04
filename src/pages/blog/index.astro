@@ -1,0 +1,58 @@
+---
+/**
+ * Blog_Index (Requirements 1.2, 5.5). Entries come from the Blog_Collection, are mapped to
+ * the pure view type, and are ordered by `publishedPosts` — so drafts are absent here for
+ * the same reason they have no route.
+ */
+import { getCollection } from 'astro:content';
+
+import PageHeader from '../../components/PageHeader.astro';
+import PostCard from '../../components/PostCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { publishedPosts, toBlogPostView } from '../../lib/blog';
+
+const posts = publishedPosts((await getCollection('blog')).map(toBlogPostView));
+
+const title = 'Funding Insights for Business Owners | Kayra';
+const description =
+  'Practical articles on business funding: what lenders assess, how funding routes differ, and what to prepare before you approach a funder or an investor.';
+---
+
+<BaseLayout title={title} description={description} path="/blog/">
+  <PageHeader
+    eyebrow="Insights"
+    title="Funding, explained plainly"
+    highlight="explained plainly"
+    lead="What funders assess, how the different funding routes actually compare, and what to have ready before you apply. Written for owners making the decision, not for the industry."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    {
+      posts.length === 0 ? (
+        <div class="rounded-3xl bg-surface-accent p-8">
+          <p class="font-display text-xl font-bold text-ink">
+            No insight articles are published yet.
+          </p>
+          <p class="mt-3 text-ink-muted">
+            Articles will appear here as they are published. In the meantime,
+            <a
+              class="font-semibold text-brand-700 underline decoration-2 underline-offset-4"
+              href="/contact/"
+            >
+              send us your funding requirement
+            </a>
+            and we will answer it directly.
+          </p>
+        </div>
+      ) : (
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <li>
+              <PostCard post={post} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</BaseLayout>

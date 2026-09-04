@@ -1,0 +1,82 @@
+---
+import ClientSectors from '../components/ClientSectors.astro';
+import FaqSection from '../components/FaqSection.astro';
+import FundingTypeGrid from '../components/FundingTypeGrid.astro';
+import Hero, { type HeroProduct } from '../components/Hero.astro';
+import StatsBand from '../components/StatsBand.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { FAQS } from '../data/faq';
+import {
+  CLIENT_KEYWORDS,
+  PRODUCT_KEYWORDS,
+  SERVICE_KEYWORDS,
+  pageKeywords,
+} from '../data/keywords';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { directorSchemas, faqSchema, organizationSchema, webSiteSchema } from '../lib/schema';
+
+const title = 'Kayra Bridge Fund | Business Funding Brokers India';
+const description =
+  'Kayra Bridge Fund arranges home loans, loan against property, business loans, working capital, angel, investor, AIF and FDI funding, IPO and project finance.';
+
+/**
+ * The funding routes shown in the hero panel. Same eleven products as
+ * `src/data/funding-types.ts`, shortened to fit — the grid further down the page carries the
+ * full summaries.
+ */
+const products: HeroProduct[] = [
+  { name: 'Business loan', note: 'Secured and unsecured term facilities', kind: 'Debt' },
+  { name: 'Working capital', note: 'OD, CC, BG and LC limits', kind: 'Debt' },
+  { name: 'Angel & investor funding', note: 'Networks, family offices, PE', kind: 'Equity' },
+  { name: 'Home loan' },
+  { name: 'Loan against property' },
+  { name: 'AIF funding' },
+  { name: 'FDI funding' },
+  { name: 'IPO' },
+  { name: 'Start-up funding' },
+  { name: 'Project funding' },
+];
+
+/**
+ * The Home page is the entity page for the business, so it carries the widest structured
+ * data: the Organization and WebSite blocks that declare the brand name variants, a Person
+ * block per director, and the FAQPage block. Those are what let a search for "Kayra
+ * Finance", "Kayra Investment", "Neetu Singh", or "Deepanshu Sharma" resolve here.
+ */
+const schemas = [
+  organizationSchema(),
+  webSiteSchema(),
+  ...directorSchemas(),
+  faqSchema(FAQS),
+];
+
+const keywords = pageKeywords(SERVICE_KEYWORDS, PRODUCT_KEYWORDS, CLIENT_KEYWORDS);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/"
+  keywords={keywords}
+  schemas={schemas}
+>
+  <Hero
+    eyebrow="15+ years arranging business funding across India"
+    title="Funding that fits the business you actually run"
+    highlight="you actually run"
+    lead="We work out which capital your business can realistically raise, prepare the case funders assess, and take it to the banks, funds, and investors whose criteria you meet."
+    points={[
+      'One conversation, not an application at every lender',
+      'Debt and equity weighed side by side',
+      'Terms explained before you commit',
+      'One named adviser throughout',
+    ]}
+    products={products}
+  />
+
+  <FundingTypeGrid />
+  <StatsBand />
+  <ClientSectors />
+  <Testimonials />
+  <FaqSection />
+</BaseLayout>

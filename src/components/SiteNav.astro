@@ -1,0 +1,38 @@
+---
+/**
+ * Primary navigation. The current item is found with `isCurrentPath`, which compares
+ * normalized paths for exact equality — so at most one link is ever marked, and `/` does
+ * not mark itself current on `/services/` (Requirement 1.5).
+ */
+import { PRIMARY_NAV } from '../data/navigation';
+import { isCurrentPath } from '../lib/urls';
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav aria-label="Primary">
+  <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 text-base font-medium sm:gap-x-5">
+    {
+      PRIMARY_NAV.map((item) => {
+        const current = isCurrentPath(item.href, currentPath);
+
+        return (
+          <li>
+            <a
+              href={item.href}
+              aria-current={current ? 'page' : undefined}
+              class:list={[
+                'rounded-full px-3 py-1.5 transition-colors',
+                current
+                  ? 'bg-brand-50 font-semibold text-brand-800'
+                  : 'text-ink hover:bg-surface-subtle hover:text-brand-700',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>

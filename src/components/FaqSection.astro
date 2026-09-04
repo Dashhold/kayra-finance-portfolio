@@ -1,0 +1,98 @@
+---
+/**
+ * Frequently asked questions, rendered from `src/data/faq.ts`.
+ *
+ * Each entry is a native `<details>` disclosure: keyboard operable, announced correctly by
+ * assistive technology, and open-able with JavaScript disabled (Requirement 9.2). The
+ * answers are in the DOM whether or not the disclosure is open, so a crawler reads all of
+ * them — the same text the `FAQPage` structured data declares, which is what keeps the
+ * markup and the schema consistent.
+ *
+ * The page is responsible for emitting the matching `faqSchema(...)` block; this component
+ * only renders. Both read the same array, so they cannot disagree.
+ */
+import { FAQS } from '../data/faq';
+import type { FaqEntry } from '../lib/schema';
+
+interface Props {
+  items?: readonly FaqEntry[];
+  headingLevel?: 2 | 3;
+  title?: string;
+  lead?: string;
+}
+
+const {
+  items = FAQS,
+  headingLevel = 2,
+  title = 'Frequently asked questions',
+  lead = 'What people ask before they get in touch. If your question is not here, call us and ask it directly.',
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const ItemHeading = `h${headingLevel + 1}` as 'h3' | 'h4';
+---
+
+<section class="bg-surface-muted">
+  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <p class="text-xs font-semibold tracking-[0.2em] text-brand-600 uppercase">Questions</p>
+    <Heading class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">{title}</Heading>
+    <p class="mt-4 text-lg text-ink-muted">{lead}</p>
+
+    <div class="mt-10 space-y-3">
+      {
+        items.map((item) => (
+          <details class="faq-item group rounded-2xl bg-surface px-5 ring-1 ring-line">
+            <summary class="faq-summary flex cursor-pointer items-center justify-between gap-4 py-5">
+              <ItemHeading class="font-display text-base font-bold text-ink sm:text-lg">
+                {item.question}
+              </ItemHeading>
+              <span
+                aria-hidden="true"
+                class="faq-marker grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  class="h-4 w-4"
+                >
+                  <path d="M10 4v12M4 10h12" />
+                </svg>
+              </span>
+            </summary>
+
+            <p class="pb-5 text-ink-muted">{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Replace the native marker with the custom one in the summary. */
+  .faq-summary {
+    list-style: none;
+  }
+  .faq-summary::-webkit-details-marker,
+  .faq-summary::marker {
+    display: none;
+    content: '';
+  }
+
+  /* Plus rotates into a cross when the answer is open. */
+  .faq-marker {
+    transition: transform 0.2s ease;
+  }
+  .faq-item[open] .faq-marker {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-marker {
+      transition: none;
+    }
+  }
+</style>

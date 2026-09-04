@@ -1,0 +1,147 @@
+---
+import ClientSectors from '../components/ClientSectors.astro';
+import PageHeader from '../components/PageHeader.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import { SITE, formattedAddress } from '../config/site';
+import { DIRECTOR_NAME_KEYWORDS, BRAND_KEYWORDS, SERVICE_KEYWORDS, pageKeywords } from '../data/keywords';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { directorSchemas } from '../lib/schema';
+
+const title = 'About Kayra Bridge Fund | Neetu Singh & Deepanshu Sharma';
+const description =
+  'Kayra Bridge Fund is a Ghaziabad funding broker led by directors Neetu Singh and Deepanshu Sharma, with fifteen years of lending and investment experience.';
+
+const address = formattedAddress();
+
+// The About page is the canonical page for the people, so it carries the Person blocks too.
+const keywords = pageKeywords(DIRECTOR_NAME_KEYWORDS, BRAND_KEYWORDS, SERVICE_KEYWORDS);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/about/"
+  keywords={keywords}
+  schemas={directorSchemas()}
+>
+  <PageHeader
+    eyebrow="About us"
+    title="Fifteen years of getting funding done"
+    highlight="getting funding done"
+    lead={`${SITE.name} is a funding broker based in Ghaziabad, led by directors Neetu Singh and Deepanshu Sharma. We work with businesses and individuals across Uttar Pradesh and Delhi NCR. Clients come to us with something they need to fund; we find the routes worth pursuing, prepare the case, and manage the process through to disbursement.`}
+  />
+
+  <div class="mx-auto max-w-6xl space-y-16 px-4 py-16 sm:px-6 lg:px-8">
+    <section class="grid gap-10 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <p class="text-xs font-semibold tracking-[0.2em] text-brand-600 uppercase">Background</p>
+        <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
+          Why most funding applications fail
+        </h2>
+        <div class="mt-5 max-w-3xl space-y-4 text-ink-muted">
+          <p>
+            Most businesses approach funding the hard way: a form at one branch, an introduction
+            from someone who knows someone, and a rejection that arrives without a reason attached.
+            The problem is rarely the business. It is that the requirement was taken to a funder
+            whose criteria it never met.
+          </p>
+          <p>
+            {SITE.name} sits between the two. We assess a requirement the way a credit committee or
+            an investment committee would, tell you what that assessment says, and only then
+            approach the banks, NBFCs, funds, and investors where the fit is real. When the answer
+            is that the business is not fundable yet, we say so and set out what would change that.
+          </p>
+          <p>
+            We are paid to arrange funding, not to promise it. No broker can approve a facility or
+            commit an investor, and any claim otherwise is worth walking away from.
+          </p>
+        </div>
+      </div>
+
+      <aside class="rounded-3xl bg-surface-accent p-7">
+        <h2 class="font-display text-xl font-bold text-ink">Where we are</h2>
+        <dl class="mt-5 space-y-5 text-sm">
+          <div>
+            <dt class="font-semibold tracking-[0.12em] text-brand-600 uppercase">Office</dt>
+            <dd class="mt-1.5 text-ink-muted">
+              <address class="not-italic">{address}</address>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold tracking-[0.12em] text-brand-600 uppercase">Area served</dt>
+            <dd class="mt-1.5 text-ink-muted">
+              {SITE.areaServed}, with most clients across Ghaziabad and Delhi NCR
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold tracking-[0.12em] text-brand-600 uppercase">Hours</dt>
+            <dd class="mt-1.5 text-ink-muted">{SITE.businessHours}</dd>
+          </div>
+        </dl>
+        <a
+          href="/contact/"
+          class="mt-6 inline-flex items-center gap-2 font-semibold text-brand-700 underline decoration-2 underline-offset-4 hover:text-brand-800"
+        >
+          Contact the {SITE.name} team
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </aside>
+    </section>
+
+    <section
+      class="bg-navy-field relative isolate overflow-hidden rounded-3xl p-8 text-ink-invert sm:p-12"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-20 -right-20 -z-10 h-64 w-64 rounded-full bg-brand-500/30 blur-3xl"
+      >
+      </div>
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-200 uppercase">Our mission</p>
+      <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">
+        Funding you understand, not a process that happens to you
+      </h2>
+      <p class="mt-5 max-w-3xl text-lg text-white/85">
+        Honest about what your business can raise today, clear about what each offer actually costs,
+        and specific about what needs to change to reach the next one.
+      </p>
+    </section>
+
+    <TeamGrid />
+
+    {/*
+      The brand variants stated in visible copy, not only in metadata. A name variant that
+      appears nowhere on the page is a much weaker signal than one written into a sentence a
+      person would actually read, so this block is doing real work rather than keyword
+      padding — people genuinely do search for us under all of these.
+    */}
+    <section class="rounded-3xl bg-surface-accent p-8 sm:p-10">
+      <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
+        Also known as Kayra Finance and Kayra Investment
+      </h2>
+      <p class="mt-4 max-w-3xl text-ink-muted">
+        Clients find us under several names. <strong>Kayra Bridge Fund</strong>,
+        <strong>Kayra Finance</strong>, <strong>Kayra Finance Services</strong>,
+        <strong>Kayra Investment</strong>, <strong>Kayra Capital</strong>, and
+        <strong>KBF</strong> all refer to this same funding brokerage in Ghaziabad, Uttar Pradesh.
+        The initials on our logo are KBF.
+      </p>
+      <p class="mt-4 max-w-3xl text-ink-muted">
+        Whichever name brought you here, you will be speaking to the same two people. Call
+        <a
+          class="font-semibold text-brand-700 underline decoration-2 underline-offset-4"
+          href={`tel:${SITE.phone.replace(/[^+\d]/g, '')}`}>{SITE.phone}</a
+        >
+        or email
+        <a
+          class="font-semibold text-brand-700 underline decoration-2 underline-offset-4"
+          href={`mailto:${SITE.email}`}>{SITE.email}</a
+        >.
+      </p>
+    </section>
+  </div>
+
+  <ClientSectors
+    title="The clients we work with"
+    lead="Builders, industrial and manufacturing units, jewellers, hotels, schools and colleges — and any other business with a funding requirement."
+  />
+</BaseLayout>

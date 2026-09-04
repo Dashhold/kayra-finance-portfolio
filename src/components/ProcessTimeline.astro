@@ -1,0 +1,46 @@
+---
+/**
+ * Engagement stages as an ordered sequence (Requirement 7.3). Stages are sorted here by
+ * ascending `step`, so the rendered order is a property of the data rather than of the
+ * order the array happens to be written in.
+ */
+import { PROCESS_STAGES, type ProcessStage } from '../data/process';
+
+interface Props {
+  items?: readonly ProcessStage[];
+  headingLevel?: 2 | 3;
+}
+
+const { items = PROCESS_STAGES, headingLevel = 2 } = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+
+const stages = [...items].sort((a, b) => a.step - b.step);
+---
+
+<ol class="relative space-y-10">
+  {/* Continuous gradient spine behind the step markers. Decorative. */}
+  <span
+    aria-hidden="true"
+    class="absolute top-2 bottom-2 left-[1.375rem] w-0.5 rounded-full bg-gradient-to-b from-brand-400 via-brand-600 to-brand-800"
+  ></span>
+
+  {
+    stages.map((stage) => (
+      <li class="relative pl-16">
+        <span
+          class="absolute left-0 flex h-11 w-11 items-center justify-center rounded-full bg-brand-700 font-display text-sm font-extrabold text-white shadow-[0_6px_18px_-6px_rgba(29,78,216,0.5)] ring-4 ring-surface-muted"
+          aria-hidden="true"
+        >
+          {stage.step}
+        </span>
+
+        <Heading class="font-display text-xl font-bold text-ink sm:text-2xl">
+          <span class="sr-only">Step {stage.step}: </span>
+          {stage.name}
+        </Heading>
+        <p class="mt-2 max-w-2xl text-ink-muted">{stage.description}</p>
+      </li>
+    ))
+  }
+</ol>

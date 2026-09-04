@@ -1,0 +1,60 @@
+---
+/**
+ * Closing call-to-action, rendered on every Marketing_Page by BaseLayout
+ * (Requirement 7.6). Link text names its destination on its own, so it reads correctly out
+ * of context (Requirement 10.6).
+ */
+import { SITE } from '../config/site';
+
+interface Props {
+  headingLevel?: 2 | 3;
+  title?: string;
+  body?: string;
+}
+
+const {
+  headingLevel = 2,
+  title = 'Talk through your funding requirement',
+  body = `Tell us what you need to fund and where your business stands today. ${SITE.name} will map the funding routes worth pursuing and what each one asks of you.`,
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+
+const telHref = `tel:${SITE.phone.replace(/[^+\d]/g, '')}`;
+---
+
+<section class="bg-navy-field relative isolate overflow-hidden text-ink-invert" aria-labelledby="cta-heading">
+  <div class="bg-grid-anim absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div
+    class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-8"
+  >
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">
+        Free, no obligation
+      </p>
+      <Heading id="cta-heading" class="mt-3 font-display text-3xl font-bold sm:text-4xl">
+        {title}
+      </Heading>
+      <p class="mt-4 text-lg text-brand-100">{body}</p>
+    </div>
+
+    <div
+      class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-0 lg:shrink-0 lg:flex-col lg:items-stretch"
+    >
+      <a
+        href="/contact/"
+        class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-7 py-3.5 font-semibold text-ink shadow-lg transition-colors hover:bg-accent-400"
+      >
+        Request a funding consultation
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+      <a
+        href={telHref}
+        class="inline-flex items-center justify-center rounded-lg px-7 py-3.5 font-semibold text-white ring-1 ring-white/35 transition-colors hover:bg-white/10"
+      >
+        Call {SITE.phone}
+      </a>
+    </div>
+  </div>
+</section>

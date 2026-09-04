@@ -1,0 +1,86 @@
+---
+/**
+ * SEO_Component — the only code path that emits page metadata (Requirements 2.1-2.9).
+ *
+ * Resolution and length validation live in `src/lib/seo.ts` as pure functions, so this
+ * component is markup plus one enforcement decision: a length violation warns during
+ * `astro dev` (so authoring is not blocked mid-edit) and throws during `astro build`,
+ * which keeps Requirement 2.8 enforced rather than aspirational.
+ */
+import { describeMetaIssue, resolveMeta, validateMeta, type SeoProps } from '../lib/seo';
+
+type Props = SeoProps;
+
+const props = Astro.props;
+const meta = resolveMeta(props);
+
+const issues = validateMeta(meta);
+if (issues.length > 0) {
+  const message = `SEO metadata violates the length rules for ${meta.canonical}: ${issues
+    .map(describeMetaIssue)
+    .join('; ')}`;
+
+  if (import.meta.env.DEV) {
+    console.warn(`[seo] ${message}`);
+  } else {
+    throw new Error(message);
+  }
+}
+---
+
+{/* charset and viewport first, so the charset lands well inside the first 1024 bytes. */}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>{meta.title}</title>
+<meta name="description" content={meta.description} />
+<link rel="canonical" href={meta.canonical} />
+
+{/*
+  Google ignores this tag; it is emitted for the smaller engines and tooling that still
+  read it, and because it documents the terms each page targets. The terms that actually
+  rank are the ones in the visible copy and the JSON-LD blocks.
+*/}
+<meta name="keywords" content={meta.keywords} />
+<meta name="author" content={meta.siteName} />
+
+{/*
+  `robots` carries a directive only to exclude a page (Requirement 2.7) — `index, follow` is
+  the default, so emitting it would add nothing and would break the invariant that the
+  presence of this tag means "not indexable".
+
+  The rich-result opt-ins go on the Google-specific `googlebot` tag instead, which leaves
+  `meta[name="robots"]` absent on indexable pages. They are pointless on an excluded page,
+  so they are emitted only when the page is indexable.
+*/}
+{props.noindex && <meta name="robots" content="noindex, follow" />}
+{
+  !props.noindex && (
+    <meta name="googlebot" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  )
+}
+
+<meta property="og:title" content={meta.title} />
+<meta property="og:description" content={meta.description} />
+<meta property="og:type" content={meta.type} />
+<meta property="og:url" content={meta.canonical} />
+<meta property="og:image" content={meta.image} />
+<meta property="og:site_name" content={meta.siteName} />
+<meta property="og:locale" content="en_IN" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={meta.title} />
+<meta name="twitter:description" content={meta.description} />
+<meta name="twitter:image" content={meta.image} />
+
+{
+  props.article && (
+    <>
+      <meta property="article:published_time" content={props.article.publishedTime} />
+      {props.article.modifiedTime && (
+        <meta property="article:modified_time" content={props.article.modifiedTime} />
+      )}
+      <meta property="article:author" content={props.article.author} />
+    </>
+  )
+}

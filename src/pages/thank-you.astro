@@ -1,0 +1,91 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Inquiry Received | Kayra Bridge Fund';
+const description =
+  'Your funding inquiry has reached Kayra Bridge Fund. We will review what you sent and reply with the funding routes that are worth discussing.';
+
+const telHref = `tel:${SITE.phone.replace(/[^+\d]/g, '')}`;
+---
+
+{/* The form service redirects here after a submission, so it stays out of the index and the sitemap. */}
+<BaseLayout
+  title={title}
+  description={description}
+  path="/thank-you/"
+  noindex={true}
+  showCta={false}
+>
+  <section class="bg-navy-field relative isolate overflow-hidden text-ink-invert">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-24 right-0 -z-10 h-72 w-72 rounded-full bg-brand-500/30 blur-3xl"
+    >
+    </div>
+
+    <div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-200 uppercase">
+        Inquiry received
+      </p>
+      <h1 class="mt-4 font-display text-4xl font-extrabold sm:text-5xl">
+        Thank you — your inquiry is with us
+      </h1>
+      <p class="mt-5 text-lg text-white/85">
+        We have your funding requirement. {SITE.name} will read it, work out which funding routes are
+        worth putting in front of you, and come back to you directly.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <h2 class="font-display text-2xl font-bold text-ink">What happens next</h2>
+    <ol class="mt-5 space-y-4">
+      {
+        [
+          'We review what you sent and check it against the funders on our panel.',
+          'We come back with the routes that fit, and anything else we need in order to assess the requirement properly.',
+          'If it makes sense to go further, we agree the next step with you before doing anything.',
+        ].map((step, index) => (
+          <li class="flex gap-4">
+            <span
+              aria-hidden="true"
+              class="bg-brand-600 flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-sm font-extrabold text-white"
+            >
+              {index + 1}
+            </span>
+            <span class="pt-1.5 text-ink-muted">{step}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 class="mt-14 font-display text-2xl font-bold text-ink">Need to reach us sooner</h2>
+    <div class="mt-5 rounded-3xl bg-surface-accent p-6">
+      <p class="text-ink-muted">
+        Call
+        <a
+          class="font-semibold text-brand-700 underline decoration-2 underline-offset-4"
+          href={telHref}>{SITE.phone}</a
+        >
+        or email
+        <a
+          class="font-semibold text-brand-700 underline decoration-2 underline-offset-4"
+          href={`mailto:${SITE.email}`}
+        >
+          {SITE.email}
+        </a>. Our office hours are {SITE.businessHours}.
+      </p>
+    </div>
+
+    <p class="mt-10">
+      <a
+        class="inline-flex items-center gap-2 font-semibold text-brand-600 underline decoration-2 underline-offset-4 hover:text-brand-800"
+        href="/"
+      >
+        Return to the {SITE.name} home page
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </p>
+  </div>
+</BaseLayout>

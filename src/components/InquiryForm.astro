@@ -1,0 +1,155 @@
+---
+/**
+ * Inquiry_Form (Requirements 6.1-6.5). The markup iterates `FORM_FIELDS` from
+ * `src/data/form-fields.ts`; this component declares no field data of its own, so the
+ * collected fields, required flags, labels, and hints cannot drift from the table that
+ * Property 18 checks the rendered output against.
+ *
+ * Validation is the browser's own constraint validation. No client JavaScript is shipped
+ * (Requirement 9.6), so `required` plus `type="email"` are what block an incomplete
+ * submission and name the offending control (Requirement 6.7). The form POSTs straight to
+ * the third-party Form_Endpoint, which redirects to `/thank-you/` via the hidden field
+ * (Requirements 6.4, 6.6).
+ */
+import { SITE, type SiteConfig } from '../config/site';
+import {
+  CONFIRMATION_PATH,
+  FORM_FIELDS,
+  FUNDING_TYPES,
+  FUNDING_TYPE_PLACEHOLDER,
+  type FormField,
+} from '../data/form-fields';
+import { absoluteUrl } from '../lib/urls';
+
+interface Props {
+  headingLevel?: 2 | 3;
+  /**
+   * Injectable Site_Config. The Form_Endpoint, the redirect field name, and the confirmation
+   * URL all come from here, which is what lets Property 18 quantify over endpoint values
+   * instead of asserting against the one constant.
+   */
+  config?: SiteConfig;
+}
+
+const { headingLevel = 2, config = SITE } = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+
+// The placeholder endpoint accepts nothing. Loud at build time, because a silently
+// undelivered inquiry form is worse than a failed build log line.
+if (config.formEndpoint.includes('REPLACE_ME')) {
+  console.warn(
+    '[inquiry-form] SITE.formEndpoint is still the placeholder (%s). Submissions are NOT delivered ' +
+      'until it is replaced with the live form service endpoint in src/config/site.ts.',
+    config.formEndpoint,
+  );
+}
+
+const redirectUrl = absoluteUrl(CONFIRMATION_PATH, config.baseUrl);
+const hintId = (field: FormField): string | undefined =>
+  field.hint === undefined ? undefined : `${field.id}-hint`;
+
+const controlClass =
+  'mt-2 block w-full rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-ink transition-colors placeholder:text-ink-subtle focus:border-accent-500';
+---
+
+<section
+  aria-labelledby="inquiry-form-heading"
+  class="rounded-3xl bg-surface p-6 shadow-[0_1px_3px_rgba(11,27,59,0.07)] sm:p-8"
+>
+  <span aria-hidden="true" class="bg-brand-600 block h-1 w-16 rounded-full"></span>
+  <Heading id="inquiry-form-heading" class="mt-4 font-display text-2xl font-bold text-ink">
+    Send a funding inquiry
+  </Heading>
+  <p class="mt-3 text-ink-muted">
+    Tell us what you need to fund and we will come back with the routes worth pursuing. Fields
+    marked with an asterisk are required.
+  </p>
+
+  {/* novalidate stays off on purpose: native constraint validation is the only validation. */}
+  <form
+    id="inquiry-form"
+    action={config.formEndpoint}
+    method="POST"
+    novalidate={false}
+    class="mt-8 space-y-6"
+  >
+    <input type="hidden" name={config.formRedirectField} value={redirectUrl} />
+
+    {
+      FORM_FIELDS.map((field) => (
+        <div>
+          <label for={field.id} class="block font-semibold text-ink">
+            {field.label}
+            {field.required && (
+              <span aria-hidden="true" class="text-brand-600">
+                {' '}
+                *
+              </span>
+            )}
+          </label>
+
+          {field.control === 'input' && (
+            <input
+              id={field.id}
+              name={field.name}
+              type={field.type ?? 'text'}
+              required={field.required}
+              aria-required={field.required ? 'true' : undefined}
+              aria-describedby={hintId(field)}
+              autocomplete={field.autocomplete}
+              class={controlClass}
+            />
+          )}
+
+          {field.control === 'select' && (
+            <select
+              id={field.id}
+              name={field.name}
+              required={field.required}
+              aria-required={field.required ? 'true' : undefined}
+              aria-describedby={hintId(field)}
+              class={controlClass}
+            >
+              <option value="">{FUNDING_TYPE_PLACEHOLDER}</option>
+              {FUNDING_TYPES.map((option) => (
+                <option value={option.value}>{option.label}</option>
+              ))}
+            </select>
+          )}
+
+          {field.control === 'textarea' && (
+            <textarea
+              id={field.id}
+              name={field.name}
+              rows="6"
+              required={field.required}
+              aria-required={field.required ? 'true' : undefined}
+              aria-describedby={hintId(field)}
+              class={controlClass}
+            />
+          )}
+
+          {field.hint && (
+            <p id={hintId(field)} class="mt-2 text-sm text-ink-muted">
+              {field.hint}
+            </p>
+          )}
+        </div>
+      ))
+    }
+
+    <button
+      type="submit"
+      class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-500 px-7 py-3.5 font-semibold text-ink shadow-lg transition-colors hover:bg-accent-400 sm:w-auto"
+    >
+      Request a funding consultation
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+
+    <p class="rounded-xl bg-surface-accent p-4 text-sm text-ink-muted">
+      We use what you send here to respond to your funding inquiry. {config.name} is a broker and
+      cannot approve funding — nothing submitted here is an application for credit.
+    </p>
+  </form>
+</section>

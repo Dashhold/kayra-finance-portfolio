@@ -1,0 +1,36 @@
+---
+import FaqSection from '../components/FaqSection.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ServiceList from '../components/ServiceList.astro';
+import { FAQS } from '../data/faq';
+import { CLIENT_KEYWORDS, PRODUCT_KEYWORDS, SERVICE_KEYWORDS, pageKeywords } from '../data/keywords';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { faqSchema } from '../lib/schema';
+
+const title = 'Funding Services | Kayra Bridge Fund';
+const description =
+  'Home loans, loan against property, business loans, working capital, angel and AIF funding, FDI, IPO and project finance, with the criteria funders assess.';
+
+const keywords = pageKeywords(PRODUCT_KEYWORDS, SERVICE_KEYWORDS, CLIENT_KEYWORDS);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/services/"
+  keywords={keywords}
+  schemas={[faqSchema(FAQS)]}
+>
+  <PageHeader
+    eyebrow="Our products"
+    title="Every funding route we arrange"
+    highlight="we arrange"
+    lead="Every service below starts the same way: we look at what your financials and plans support before we approach anyone. What differs is the type of capital and what the funder needs to see. Nothing here is a guarantee of funding — a broker arranges access, not approval."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <ServiceList />
+  </div>
+
+  <FaqSection />
+</BaseLayout>

@@ -1,0 +1,99 @@
+---
+/**
+ * Highlights band, rendered from `src/data/stats.ts` (Requirements 7.1, 7.5), over
+ * `public/section-bg.jpg`.
+ *
+ * The visible "… in numbers" heading was removed at the client's request. The `<h2>` is
+ * kept but visually hidden: it still names the section for screen readers and keeps the
+ * heading sequence from skipping a level (Requirement 10.2), without appearing on screen.
+ *
+ * The backdrop is a CSS `background-image` rather than an `<img>` for the same reason as
+ * the hero: it is decorative, so it should not reach the accessibility tree, and keeping it
+ * off the `<img>` path leaves `astro:assets` as the only producer of `<img>` in the build.
+ */
+import { STATS, type Stat } from '../data/stats';
+
+interface Props {
+  items?: readonly Stat[];
+  headingLevel?: 2 | 3;
+  /** Accessible section name. Visually hidden. */
+  title?: string;
+  /** Visible kicker above the figures. */
+  kicker?: string;
+  /** Visible supporting line. */
+  lead?: string;
+}
+
+const {
+  items = STATS,
+  headingLevel = 2,
+  title = 'Why clients work with us',
+  kicker = 'Why clients work with us',
+  lead = 'Fifteen years of funding experience, the full product range under one roof, and one adviser who stays with the file.',
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<section class="stats relative isolate overflow-hidden">
+  <div class="stats-bg" aria-hidden="true"></div>
+  <div class="stats-scrim" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <Heading class="sr-only">{title}</Heading>
+
+    <p class="text-xs font-semibold tracking-[0.2em] text-brand-200 uppercase">{kicker}</p>
+    <p class="mt-4 max-w-2xl font-display text-2xl leading-snug font-bold text-white sm:text-3xl">
+      {lead}
+    </p>
+
+    <dl class="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        items.map((stat) => (
+          <div>
+            <span aria-hidden="true" class="block h-1 w-12 rounded-full bg-brand-400" />
+            <dd class="mt-5 font-display text-5xl leading-none font-extrabold text-white">
+              {stat.value}
+            </dd>
+            <dt class="mt-3 font-semibold text-brand-100">{stat.label}</dt>
+            {stat.caption && <p class="mt-2 text-sm text-white/75">{stat.caption}</p>}
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .stats-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/section-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+  }
+
+  /**
+   * Neutral dim, not a colour wash — the image keeps its original blue.
+   *
+   * The source blue already carries white text at roughly 6.6:1 on its own, so the flat
+   * areas would need nothing. The white chart graphic and the light figures do: the four
+   * figures span the full width of the band and would otherwise put white text on near-white
+   * pixels. The dim is therefore close to uniform rather than falling off to one side — at
+   * 0.62 black a pure white pixel drops to roughly 0.12 luminance, which holds white text at
+   * about 6.2:1 even directly over the chart lines.
+   */
+  .stats-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      rgba(0, 0, 0, 0.66) 0%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0.62) 100%
+    );
+    z-index: -1;
+  }
+</style>
