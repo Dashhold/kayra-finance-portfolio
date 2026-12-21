@@ -10,8 +10,8 @@
  * The parts of this file that genuinely affect discoverability are the ones consumed
  * elsewhere:
  *   - `BRAND_KEYWORDS` feeds `alternateName` on the Organization and FinancialService
- *     structured data, which is how a search engine learns "Kayra Finance", "Kayra
- *     Investment", and "KBF" all denote the same entity as "Kayra Dhansiddhi".
+ *     structured data, which is how a search engine learns "Kayra Dhansiddhi
+ *     Services", "Dhansiddhi", and "KDS" all denote the same entity as "Kayra Dhansiddhi".
  *   - `DIRECTOR_NAME_KEYWORDS` feeds the `Person` blocks and the named About-page copy, so
  *     a search for a director's name resolves to this business.
  *   - `PRODUCT_KEYWORDS` feeds `knowsAbout` and the offer catalogue.
@@ -30,19 +30,18 @@ export { DIRECTOR_NAME_KEYWORDS };
  */
 export const BRAND_KEYWORDS: readonly string[] = [
   'Kayra Dhansiddhi',
-  'Kayra Finance',
-  'Kayra Finance Services',
-  'Kayra Investment',
-  'Kayra Investments',
-  'Kayra Capital',
-  'Kayra Funding',
-  'Kayra loan',
+  'Kayra Dhansiddhi Services',
+  'Kayra Dhansiddhi Services Pvt Ltd',
+  'Kayra Dhansiddhi Finance',
+  'Kayra Dhansiddhi loan',
   'Kayra Dhansiddhi Ghaziabad',
-  'KBF',
-  'KBF finance',
+  'Dhansiddhi',
+  'KDS',
+  'KDS finance',
   'Kayra',
-  'Kaira Finance',
-  'Kyra Finance',
+  'Kayra Dhan Siddhi',
+  'Kaira Dhansiddhi',
+  'Kayra Dhansidhi',
 ];
 
 /** The eleven products, plus the phrasings people actually search for. */

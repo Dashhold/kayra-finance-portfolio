@@ -199,8 +199,8 @@ describe('entity and keyword structured data', () => {
     // Page-specific terms lead, and the brand and director names are always appended.
     const keywords = pageKeywords(['project funding']);
     expect(keywords[0]).toBe('project funding');
-    expect(keywords).toContain('Kayra Finance');
-    expect(keywords).toContain('Kayra Investment');
+    expect(keywords).toContain('Kayra Dhansiddhi');
+    expect(keywords).toContain('KDS');
     for (const name of DIRECTOR_NAME_KEYWORDS) {
       expect(keywords).toContain(name);
     }

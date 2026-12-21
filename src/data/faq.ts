@@ -22,9 +22,9 @@ export const FAQS: readonly FaqEntry[] = [
       'Kayra Dhansiddhi is led by two directors, Neetu Singh and Deepanshu Sharma. Neetu Singh brings fifteen years of experience across lending and investment funding and leads the debt side of the business, including home loans, loan against property, business loans, and working capital limits. Deepanshu Sharma handles the investor side: angel and private investor funding, AIF and FDI structuring, IPO readiness, and start-up funding.',
   },
   {
-    question: 'Is Kayra Finance the same business as Kayra Dhansiddhi?',
+    question: 'Is KDS the same business as Kayra Dhansiddhi?',
     answer:
-      'Yes. The business is referred to as Kayra Dhansiddhi, Kayra Finance, Kayra Investment, and KBF, and all of these refer to the same funding brokerage based in Ghaziabad, Uttar Pradesh. You can reach us on +91 99902 22201 or at deepanshu4u5@gmail.com whichever name you found us under.',
+      'Yes. KDS stands for Kayra Dhansiddhi Services Pvt Ltd. The business is referred to as Kayra Dhansiddhi, Kayra Dhansiddhi Services, Dhansiddhi, and KDS, and all of these refer to the same funding brokerage based in Ghaziabad, Uttar Pradesh. You can reach us on +91 99902 22201 or at deepanshu4u5@gmail.com whichever name you found us under.',
   },
   {
     question: 'Where is Kayra Dhansiddhi located?',

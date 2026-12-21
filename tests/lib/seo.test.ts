@@ -77,7 +77,7 @@ describe('resolveMeta', () => {
     expect(resolved.image).toBe(absoluteUrl(SITE.defaultShareImage));
     // An empty list falls back to the default set rather than emitting an empty tag.
     expect(resolved.keywords).toBe(renderKeywords(DEFAULT_KEYWORDS));
-    expect(resolved.keywords).toContain('Kayra Finance');
+    expect(resolved.keywords).toContain('Kayra Dhansiddhi');
   });
 
   /**

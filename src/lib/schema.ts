@@ -30,7 +30,7 @@ export function serializeSchema(schema: Record<string, unknown>): string {
  * Brand name variants, minus whichever one is already the canonical `name`.
  *
  * This is the single most useful piece of entity SEO on the site: it is how a search engine
- * learns that "Kayra Finance", "Kayra Investment", and "KBF" all denote the same business as
+ * learns that "Kayra Dhansiddhi Services", "Dhansiddhi", and "KDS" all denote the same business as
  * "Kayra Dhansiddhi", so a query for any of them can resolve here.
  */
 function alternateNames(config: SiteConfig): string[] {
@@ -118,7 +118,7 @@ export function financialServiceSchema(config: SiteConfig = SITE): Record<string
  * `Organization` block, rendered on the Home page (Requirement 3.2).
  *
  * Beyond the logo, this is where the brand name variants and the founders live — the two
- * fields that let a search engine tie "Kayra Finance", "Kayra Investment", "Neetu Singh",
+ * fields that let a search engine tie "Kayra Dhansiddhi", "KDS", "Neetu Singh",
  * and "Deepanshu Sharma" to this one entity.
  */
 export function organizationSchema(config: SiteConfig = SITE): Record<string, unknown> {

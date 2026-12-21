@@ -36,7 +36,7 @@ export const DIRECTORS: readonly Director[] = [
       'Nitu Singh',
       'Neetu Singh Kayra',
       'Neetu Singh director Kayra',
-      'Neetu Singh Kayra Finance',
+      'Neetu Singh Kayra Dhansiddhi',
       'Neetu Singh Ghaziabad',
       'Neetu Singh loan consultant Ghaziabad',
     ],
