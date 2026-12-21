@@ -1,5 +1,5 @@
 /**
- * The client types Kayra Bridge Fund works with, rendered by `ClientSectors.astro`.
+ * The client types Kayra Dhansiddhi works with, rendered by `ClientSectors.astro`.
  *
  * The business works with any type of client; these are the sectors it sees most often, so a
  * visitor can recognise themselves. The closing entry is deliberately open rather than a

@@ -4,7 +4,7 @@
  * REVIEW BEFORE LAUNCH — the descriptions below state what a funding broker does and make
  * no claim about outcomes, approval odds, amounts, or timescales. The `criteria` entries are
  * the documents and readiness signals lenders and investors commonly ask for; confirm them
- * against the panels Kayra Bridge Fund actually works with, and do not add numeric
+ * against the panels Kayra Dhansiddhi actually works with, and do not add numeric
  * thresholds (income multiples, turnover, vintage, credit score) unless they are genuinely
  * applied.
  */

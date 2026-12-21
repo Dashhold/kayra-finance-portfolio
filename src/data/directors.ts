@@ -42,8 +42,8 @@ export const DIRECTORS: readonly Director[] = [
     ],
     jobTitle: 'Director',
     description:
-      'Director at Kayra Bridge Fund, with fifteen years of experience across lending, investment, and capital markets funding.',
-    bio: 'Neetu Singh leads Kayra Bridge Fund and brings fifteen years of experience across lending and investment funding. She works directly on every mandate — from home loans and loan against property through to working capital limits, angel and AIF funding, FDI, IPO readiness, and project finance — and is the point of contact clients deal with from the first call to completion.',
+      'Director at Kayra Dhansiddhi, with fifteen years of experience across lending, investment, and capital markets funding.',
+    bio: 'Neetu Singh leads Kayra Dhansiddhi and brings fifteen years of experience across lending and investment funding. She works directly on every mandate — from home loans and loan against property through to working capital limits, angel and AIF funding, FDI, IPO readiness, and project finance — and is the point of contact clients deal with from the first call to completion.',
     knowsAbout: [
       'Home loan',
       'Loan against property',
@@ -62,14 +62,14 @@ export const DIRECTORS: readonly Director[] = [
       'Dipanshu Sharma',
       'Deepanshu Sharma Kayra',
       'Deepanshu Sharma director Kayra',
-      'Deepanshu Sharma Kayra Bridge Fund',
+      'Deepanshu Sharma Kayra Dhansiddhi',
       'Deepanshu Sharma Ghaziabad',
       'Deepanshu Sharma finance consultant',
     ],
     jobTitle: 'Director',
     description:
-      'Director at Kayra Bridge Fund, working on investor, AIF, FDI, and IPO mandates alongside the debt funding desk.',
-    bio: 'Deepanshu Sharma is a Director at Kayra Bridge Fund and handles the investor side of the business: angel and private investor introductions, AIF and FDI structuring, IPO readiness, and start-up funding. He works with founders and promoters on what an investor reads before a first meeting, and stays in the conversation through to terms.',
+      'Director at Kayra Dhansiddhi, working on investor, AIF, FDI, and IPO mandates alongside the debt funding desk.',
+    bio: 'Deepanshu Sharma is a Director at Kayra Dhansiddhi and handles the investor side of the business: angel and private investor introductions, AIF and FDI structuring, IPO readiness, and start-up funding. He works with founders and promoters on what an investor reads before a first meeting, and stays in the conversation through to terms.',
     knowsAbout: [
       'Angel investor funding',
       'Private investor funding',

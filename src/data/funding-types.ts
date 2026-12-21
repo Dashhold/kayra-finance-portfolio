@@ -1,5 +1,5 @@
 /**
- * The funding products Kayra Bridge Fund arranges, summarised on the Home page by
+ * The funding products Kayra Dhansiddhi arranges, summarised on the Home page by
  * `FundingTypeGrid.astro`.
  *
  * REVIEW BEFORE LAUNCH — every `range` is intentionally left unset. A published funding

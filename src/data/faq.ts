@@ -4,7 +4,7 @@
  *
  * These exist for two reasons at once. They answer what people actually ask before making
  * contact, and they are the part of the site that matches long-tail queries — a search for
- * "who is the director of Kayra Bridge Fund" or "loan against property consultant in
+ * "who is the director of Kayra Dhansiddhi" or "loan against property consultant in
  * Ghaziabad" matches a question-and-answer pair far more readily than it matches marketing
  * copy.
  *
@@ -17,22 +17,22 @@ import type { FaqEntry } from '../lib/schema';
 
 export const FAQS: readonly FaqEntry[] = [
   {
-    question: 'Who are the directors of Kayra Bridge Fund?',
+    question: 'Who are the directors of Kayra Dhansiddhi?',
     answer:
-      'Kayra Bridge Fund is led by two directors, Neetu Singh and Deepanshu Sharma. Neetu Singh brings fifteen years of experience across lending and investment funding and leads the debt side of the business, including home loans, loan against property, business loans, and working capital limits. Deepanshu Sharma handles the investor side: angel and private investor funding, AIF and FDI structuring, IPO readiness, and start-up funding.',
+      'Kayra Dhansiddhi is led by two directors, Neetu Singh and Deepanshu Sharma. Neetu Singh brings fifteen years of experience across lending and investment funding and leads the debt side of the business, including home loans, loan against property, business loans, and working capital limits. Deepanshu Sharma handles the investor side: angel and private investor funding, AIF and FDI structuring, IPO readiness, and start-up funding.',
   },
   {
-    question: 'Is Kayra Finance the same business as Kayra Bridge Fund?',
+    question: 'Is Kayra Finance the same business as Kayra Dhansiddhi?',
     answer:
-      'Yes. The business is referred to as Kayra Bridge Fund, Kayra Finance, Kayra Investment, and KBF, and all of these refer to the same funding brokerage based in Ghaziabad, Uttar Pradesh. You can reach us on +91 99902 22201 or at deepanshu4u5@gmail.com whichever name you found us under.',
+      'Yes. The business is referred to as Kayra Dhansiddhi, Kayra Finance, Kayra Investment, and KBF, and all of these refer to the same funding brokerage based in Ghaziabad, Uttar Pradesh. You can reach us on +91 99902 22201 or at deepanshu4u5@gmail.com whichever name you found us under.',
   },
   {
-    question: 'Where is Kayra Bridge Fund located?',
+    question: 'Where is Kayra Dhansiddhi located?',
     answer:
       'Our office is at Kasra No. 2019, Chaudhary Complex, Loni Bhopura Road, opposite D-Mart, Ghaziabad, Uttar Pradesh. Most of our clients are across Ghaziabad, Loni, Noida, and the wider Delhi NCR region, and we work with businesses across India.',
   },
   {
-    question: 'What types of funding does Kayra Bridge Fund arrange?',
+    question: 'What types of funding does Kayra Dhansiddhi arrange?',
     answer:
       'Eleven products in total: home loans, loan against property, business loans, working capital facilities including OD, CC, bank guarantee and letter of credit limits, angel funding, private investor funding, AIF funding, FDI funding, IPO support for SME and mainboard listings, start-up funding, and project funding.',
   },

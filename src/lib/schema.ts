@@ -31,7 +31,7 @@ export function serializeSchema(schema: Record<string, unknown>): string {
  *
  * This is the single most useful piece of entity SEO on the site: it is how a search engine
  * learns that "Kayra Finance", "Kayra Investment", and "KBF" all denote the same business as
- * "Kayra Bridge Fund", so a query for any of them can resolve here.
+ * "Kayra Dhansiddhi", so a query for any of them can resolve here.
  */
 function alternateNames(config: SiteConfig): string[] {
   const canonical = config.name.trim().toLowerCase();

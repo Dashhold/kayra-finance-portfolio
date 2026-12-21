@@ -4,7 +4,7 @@
 title: 'How to prepare financials before you apply'
 description: 'The documents a funder expects, what has to reconcile before you send them, and the anomalies worth explaining yourself rather than leaving to be found.'
 pubDate: 2025-03-04
-author: 'Kayra Bridge Fund Team'
+author: 'Kayra Dhansiddhi Team'
 tags: ['applications', 'financial preparation']
 draft: true
 ---

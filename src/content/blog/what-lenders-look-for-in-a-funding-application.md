@@ -1,10 +1,10 @@
 ---
 # SEED CONTENT — review before launch. Replace `author` with the adviser who owns this
-# article, and check every claim against how Kayra Bridge Fund actually works.
+# article, and check every claim against how Kayra Dhansiddhi actually works.
 title: 'What lenders look for in a funding application'
 description: 'A plain walk through what a lender assesses when a business asks to borrow, and the evidence that answers each question before it is asked.'
 pubDate: 2025-01-14
-author: 'Kayra Bridge Fund Team'
+author: 'Kayra Dhansiddhi Team'
 ---
 
 Most declined applications are not declined because the business was unfundable. They are

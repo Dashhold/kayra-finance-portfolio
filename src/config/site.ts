@@ -4,8 +4,8 @@ export const SITE = {
   // JSON-LD, the sitemap, and robots.txt on the next build.
   baseUrl: 'https://kayrabridgefund.com',
 
-  name: 'Kayra Bridge Fund',
-  legalName: 'Kayra Bridge Fund',
+  name: 'Kayra Dhansiddhi',
+  legalName: 'Kayra Dhansiddhi Services Pvt Ltd',
   email: 'deepanshu4u5@gmail.com',
   phone: '+91 99902 22201',
   businessHours: 'Monday to Saturday, 10:00am - 7:00pm IST',
@@ -20,7 +20,7 @@ export const SITE = {
   // 155 characters — inside the 120-160 window `validateMeta` enforces, so a page that
   // supplies no description of its own still passes the length rules.
   defaultDescription:
-    'Kayra Bridge Fund arranges home loans, business loans, working capital, angel and AIF ' +
+    'Kayra Dhansiddhi arranges home loans, business loans, working capital, angel and AIF ' +
     'funding, FDI, IPO and project finance for businesses across India.',
   defaultShareImage: '/images/og-default.png',
   logoPath: '/kayra-logo-1.png',

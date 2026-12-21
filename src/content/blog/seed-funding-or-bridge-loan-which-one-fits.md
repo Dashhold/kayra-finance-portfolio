@@ -5,7 +5,7 @@ title: 'Seed funding or a bridge loan: which one fits?'
 description: 'Seed funding and bridge finance solve different problems. Here is how the two differ in cost, control, and timing, and when each one is the honest answer.'
 pubDate: 2024-11-19
 updatedDate: 2025-02-03
-author: 'Kayra Bridge Fund Team'
+author: 'Kayra Dhansiddhi Team'
 tags: ['seed funding', 'bridge finance', 'choosing capital']
 ---
 

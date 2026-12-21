@@ -11,7 +11,7 @@
  * elsewhere:
  *   - `BRAND_KEYWORDS` feeds `alternateName` on the Organization and FinancialService
  *     structured data, which is how a search engine learns "Kayra Finance", "Kayra
- *     Investment", and "KBF" all denote the same entity as "Kayra Bridge Fund".
+ *     Investment", and "KBF" all denote the same entity as "Kayra Dhansiddhi".
  *   - `DIRECTOR_NAME_KEYWORDS` feeds the `Person` blocks and the named About-page copy, so
  *     a search for a director's name resolves to this business.
  *   - `PRODUCT_KEYWORDS` feeds `knowsAbout` and the offer catalogue.
@@ -29,7 +29,7 @@ export { DIRECTOR_NAME_KEYWORDS };
  * abbreviation on the logo. Order matters only for the meta tag's readability.
  */
 export const BRAND_KEYWORDS: readonly string[] = [
-  'Kayra Bridge Fund',
+  'Kayra Dhansiddhi',
   'Kayra Finance',
   'Kayra Finance Services',
   'Kayra Investment',
@@ -37,7 +37,7 @@ export const BRAND_KEYWORDS: readonly string[] = [
   'Kayra Capital',
   'Kayra Funding',
   'Kayra loan',
-  'Kayra bridge fund Ghaziabad',
+  'Kayra Dhansiddhi Ghaziabad',
   'KBF',
   'KBF finance',
   'Kayra',
